@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+           <!DOCTYPE html>
 <html lang="vi">
 <head>
     <meta charset="UTF-8">
@@ -66,6 +66,61 @@
             gap: 10px; 
             align-items: center; 
             flex-wrap: wrap; 
+        }
+
+        /* Bố cục phần video nổi bật */
+        .featured-videos-section {
+            padding: 30px 20px 10px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .featured-videos-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+        .featured-videos-subtitle {
+            text-align: center;
+            font-weight: 300;
+            color: var(--text-muted);
+            font-size: 1em;
+            margin-bottom: 25px;
+        }
+        .videos-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+        .video-card {
+            background: var(--deep-purple-lighter);
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid #4a148c;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+        .video-card video {
+            width: 100%;
+            height: 380px;
+            object-fit: contain;
+            background: #000;
+            border-radius: 8px;
+            outline: none;
+        }
+        .video-card-title {
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2em;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .videos-grid {
+                grid-template-columns: 1fr;
+            }
         }
         
         .slider-section {
@@ -332,6 +387,22 @@
         </div>
     </header>
 
+    <!-- Khu vực hiển thị 2 video được bố cục cân đối ngay phía trên slider -->
+    <section class="featured-videos-section">
+        <h2 class="featured-videos-title" id="video-section-title">Video Trải Nghiệm Mẫu Móng</h2>
+        <p class="featured-videos-subtitle" id="video-section-subtitle">Xem cận cảnh các thiết kế móng độc quyền tại tiệm.</p>
+        <div class="videos-grid">
+            <div class="video-card">
+                <video src="2526.mp4" controls autoplay muted loop playsinline></video>
+                <div class="video-card-title" id="video-title-1">Bộ Sưu Tập Trái Cây Độc Đáo</div>
+            </div>
+            <div class="video-card">
+                <video src="2549.mp4" controls autoplay muted loop playsinline></video>
+                <div class="video-card-title" id="video-title-2">Phong Cách Hồng Sang Trọng</div>
+            </div>
+        </div>
+    </section>
+
     <section class="slider-section">
         <h2 class="slider-title" id="slider-title">Tuyệt Tác Xu Hướng</h2>
         <p class="slider-subtitle" id="slider-subtitle">Khám phá ngay những mẫu móng độc quyền.</p>
@@ -351,7 +422,6 @@
         const slider = document.getElementById('slider');
         const totalImages = 72;
         
-        // Đã cập nhật ID Fanpage mới: 61591461479844
         const MESSENGER_LINK = "https://m.me/61591461479844"; 
 
         const descriptions = [
@@ -411,6 +481,20 @@
 
         function setLang(lang) {
             document.getElementById('welcome').innerText = (lang == 'vi') ? "✨ Hana Nails Couture | Nơi Vẻ Đẹp Thượng Lưu Được Đánh Thức ✨" : "✨ Hana Nails Couture | Where Elite Beauty Is Awakened ✨";
+            
+            // Cập nhật song ngữ cho phần tiêu đề video
+            if (lang == 'vi') {
+                document.getElementById('video-section-title').innerText = "Video Trải Nghiệm Mẫu Móng";
+                document.getElementById('video-section-subtitle').innerText = "Xem cận cảnh các thiết kế móng độc quyền tại tiệm.";
+                document.getElementById('video-title-1').innerText = "Bộ Sưu Tập Trái Cây Độc Đáo";
+                document.getElementById('video-title-2').innerText = "Phong Cách Hồng Sang Trọng";
+            } else {
+                document.getElementById('video-section-title').innerText = "Nail Design Experience Videos";
+                document.getElementById('video-section-subtitle').innerText = "Watch close-ups of exclusive nail designs at our salon.";
+                document.getElementById('video-title-1').innerText = "Unique Fruit Collection";
+                document.getElementById('video-title-2').innerText = "Luxurious Pink Style";
+            }
+
             renderProducts(lang);
         }
 
@@ -440,3 +524,4 @@
     </script>
 </body>
 </html>
+ 
